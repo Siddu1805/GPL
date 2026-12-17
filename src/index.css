@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #101112;
+  --color-charcoal: #17181a;
+  --color-slate-surface: #1e2022;
+  --color-iron: #252628;
+  --color-ivory: #f2f0e9;
+  --color-ash: #a3a096;
+  --color-crimson: #e53935;
+  --color-gold: #c7a35a;
+
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-condensed: "Barlow Condensed", "Inter", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #101112;
+    color: #f2f0e9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #101112;
+    color: #f2f0e9;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.font-condensed {
+  font-family: var(--font-condensed);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Broadcast subtle grain & floodlight atmosphere */
+.gpl-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+.gpl-pitch-lines {
+  background-image:
+    linear-gradient(to right, rgba(242, 240, 233, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 240, 233, 0.03) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+@keyframes gpl-ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-gpl-ticker {
+  display: flex;
+  width: max-content;
+  animation: gpl-ticker 36s linear infinite;
+}
+
+.animate-gpl-ticker:hover {
+  animation-play-state: paused;
+}
+
+@keyframes gpl-hammer-slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-hammer-slam {
+  animation: gpl-hammer-slam 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gpl-player-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-player-reveal {
+  animation: gpl-player-reveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #101112;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d2f33;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c7a35a;
+}
